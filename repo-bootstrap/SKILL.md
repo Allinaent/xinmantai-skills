@@ -149,6 +149,8 @@ Rules for the output:
 - Each prompt should read like something the user would actually type to Claude Code in this repo — first- or second-person, imperative, specific enough to act on.
 - Default count is 20 unless the user says otherwise. Default language matches the user's request language (Chinese request → Chinese prompts).
 - Do NOT execute the prompts. This variant only produces the catalog. After delivering it, ask which one (if any) the user wants you to actually run.
+- **Do NOT generate prompts about GitHub Actions / CI workflows** (no `.github/workflows/*.yml`, no "add a CI pipeline", no "set up GitHub Actions for X"). Skip this angle entirely even under the DevOps / 工程化 category — pick a different DevOps angle (release script, migration tooling, observability, structured logging, etc.) instead.
+- **For any Dockerfile-related prompt, frame it as creating a NEW Dockerfile for minimal deployment** (e.g. multi-stage slim production image, distroless runtime, minimized attack surface) written to a new path — NOT as modifying the existing Dockerfile. Phrasings like "修改现有 Dockerfile"、"优化当前的 Dockerfile"、"在 Dockerfile 里加 X" are forbidden; use "新建一个用于极小化部署的 Dockerfile（如 Dockerfile.prod / Dockerfile.minimal）" instead. The bootstrap Dockerfile from Phase 2 is intentionally a dev shell and should be left alone.
 
 Output format — copy-paste-friendly table (TSV-style):
 
